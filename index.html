@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>UA Local 166 Health &amp; Welfare Fund — Interactive Member Presentation</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joenesiadicola.github.io/local-166-health-study/">
+<meta property="og:title" content="UA Local 166 Health &amp; Welfare Fund — Member Study">
+<meta property="og:description" content="Verified 2023–2025 DOL Form 5500 filings: $40.88M reserves (23.6 months) and #3 of 154 U.S. UA health funds in annual surplus per member.">
+<meta name="twitter:card" content="summary">
 <style>
   :root {
     --navy-950: #081620;
@@ -1281,6 +1286,36 @@
       font-size: 11px;
     }
   }
+
+  /* Slide 7: Option 1 / Option 2 toggle */
+  .calc-option-toggle {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--slate-100);
+    border: 1px solid var(--slate-200);
+    margin: 0 0 12px;
+    flex-wrap: wrap;
+  }
+  .calc-option-btn {
+    border: none;
+    background: transparent;
+    color: var(--slate-600);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .calc-option-btn.selected {
+    background: var(--navy-900);
+    color: var(--amber-400);
+  }
+  .pdf-download-btn {
+    text-decoration: none;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -1299,7 +1334,7 @@
             <div class="eyebrow anim" style="--d:40ms">UA Local 166 &middot; Fort Wayne, IN &middot; Member Discussion Study</div>
             <h1 class="hero-title anim" style="--d:120ms">Keep Our Healthcare.<br><span class="accent">Build Our Retirement.</span></h1>
             <p class="hero-desc anim" style="--d:220ms">
-              Verified 2023&ndash;2025 Department of Labor Form 5500 filings show our Health &amp; Welfare Fund is one of the strongest in the nation. Nothing is crooked&mdash;we simply have a smart allocation opportunity to study together.
+              Verified 2023&ndash;2025 Department of Labor Form 5500 filings show our Health &amp; Welfare Fund is one of the strongest in the nation. Our fund is well-managed and healthy&mdash;we simply have a smart allocation opportunity to study together.
             </p>
             <div class="hero-actions anim" style="--d:320ms">
               <button class="btn-primary" id="heroPlayBtn" type="button">
@@ -1641,7 +1676,7 @@
                   <div>
                     <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.65);">2025 Reserve Cushion</div>
                     <div class="num" style="font-size:24px; font-weight:800; color:#6EE7B7;">23.6 Months</div>
-                    <div style="font-size:11.5px; color:rgba(255,255,255,0.72);">Still top ~10 nationwide vs. 154-fund field</div>
+                    <div style="font-size:11.5px; color:rgba(255,255,255,0.72);">Top 25% nationwide (well above the 19.4-mo median)</div>
                   </div>
                 </div>
               </div>
@@ -1653,13 +1688,13 @@
         </div>
       </section>
 
-      <!-- SLIDE 5: NOTHING CROOKED — ERISA & SAFETY -->
+      <!-- SLIDE 5: STRONG STEWARDSHIP — ERISA & SAFETY -->
       <section class="slide" data-slide="4" data-duration="11" data-title="ERISA & Safety"
-        data-narration="There is nothing crooked here—our fund is simply well-funded. Under ERISA, the existing forty point eight-eight million dollars stays locked in healthcare, while future surplus can be studied with an automatic fifteen-month reserve floor safety switch.">
+        data-narration="Our fund is well-managed and healthy. Under ERISA, the existing forty point eight-eight million dollars stays locked in healthcare, while future surplus can be studied with an automatic fifteen-month reserve floor safety switch.">
         <div class="slide-header anim" style="--d:40ms">
           <div>
             <div class="eyebrow">Fiduciary Ground Rules &amp; Member Protection</div>
-            <h2 class="slide-title">Nothing Crooked&mdash;Just Smart Allocation &amp; Safety</h2>
+            <h2 class="slide-title">Strong Stewardship&mdash;Smart Allocation &amp; Safety</h2>
             <p class="slide-sub">We should be proud of a rock-solid health fund. Any retirement option must obey ERISA and protect 40-hour members and retirees first.</p>
           </div>
           <span class="badge-pill badge-emerald">Healthcare Protected First</span>
@@ -1791,10 +1826,15 @@
         data-narration="Try the interactive calculator. At five dollars per overtime hour, a sixty-hour week adds five thousand dollars a year—nearly seventy thousand dollars over ten years at an illustrative seven percent return. Drag the slider to test your own schedule.">
         <div class="slide-header anim" style="--d:40ms; margin-bottom:12px;">
           <div>
-            <div class="eyebrow">Interactive Tool &middot; Option 1 Overtime Spillover</div>
+            <div class="eyebrow" id="calcEyebrow">Interactive Tool &middot; Option 1 Overtime Spillover</div>
             <h2 class="slide-title">What Could This Mean for Your Retirement?</h2>
           </div>
           <span class="badge-pill badge-amber" id="calcPauseHint">Drag slider to explore (auto-pauses)</span>
+        </div>
+
+        <div class="calc-option-toggle anim" style="--d:90ms;" role="tablist" aria-label="Calculator option">
+          <button type="button" class="calc-option-btn selected" id="optBtn1" data-option="1" role="tab" aria-selected="true">Option 1: Overtime (&gt; 40 hrs/wk)</button>
+          <button type="button" class="calc-option-btn" id="optBtn2" data-option="2" role="tab" aria-selected="false">Option 2: All Hours ($2&ndash;$3/hr)</button>
         </div>
 
         <div class="body-fill">
@@ -1819,7 +1859,7 @@
 
                 <div class="control-group">
                   <div class="control-label">
-                    <span>Overtime Spillover Rate (on hrs &gt; 40)</span>
+                    <span id="rateLabel">Overtime Spillover Rate (on hrs &gt; 40)</span>
                     <span class="control-val num" id="outRate">$5 / hr</span>
                   </div>
                   <div class="pill-row" id="rateBtns" style="margin-top:2px;">
@@ -1872,14 +1912,14 @@
                   </div>
                 </div>
 
-                <div style="font-size:11.5px; font-weight:800; color:var(--navy-900); margin-bottom:6px;">
+                <div style="font-size:11.5px; font-weight:800; color:var(--navy-900); margin-bottom:6px;" id="refTableTitle">
                   Verified $5/hr Overtime Spillover Reference (<span id="tblWeeksLbl">50</span> wks/yr)
                 </div>
                 <table class="ref-table num" id="refTable">
                   <thead>
                     <tr>
                       <th>Schedule</th>
-                      <th>OT Hrs</th>
+                      <th id="refHrsHead">OT Hrs</th>
                       <th>Weekly</th>
                       <th>Annual</th>
                       <th>10-Yr @ 7%*</th>
@@ -1980,6 +2020,9 @@
                 <button class="btn-primary" id="endCalcBtn" type="button" style="padding:11px 18px; font-size:13.5px;">
                   Open Calculator
                 </button>
+                <a class="btn-ghost pdf-download-btn" id="pdfDownloadBtn" href="./Local_166_Proposal_For_Study.pdf" target="_blank" rel="noopener" download="Local_166_Proposal_For_Study.pdf" style="padding:11px 16px; font-size:13.5px;">
+                  Download 4-Page Proposal PDF
+                </a>
                 <button class="btn-ghost" id="endReplayBtn" type="button" style="padding:11px 16px; font-size:13.5px;">
                   &#8635; Replay
                 </button>
@@ -2399,7 +2442,41 @@
   // Ordinary annuity factor for 10 years at 7% annual compounding
   const FACTOR_10Y_7PCT = (Math.pow(1.07, 10) - 1) / 0.07;
 
-  let calcState = { hrs: 60, rate: 5, weeks: 50 };
+  let calcState = { hrs: 60, rate: 5, weeks: 50, option: 1 };
+  const optionRates = {
+    1: [{ rate: 3, label: '$3 / hr' }, { rate: 5, label: '$5 / hr' }, { rate: 10, label: '$10 / hr (Stretch)' }],
+    2: [{ rate: 2, label: '$2 / hr' }, { rate: 2.5, label: '$2.50 / hr' }, { rate: 3, label: '$3 / hr' }]
+  };
+  const optionDefaultRate = { 1: 5, 2: 2.5 };
+  const calcEyebrow = document.getElementById('calcEyebrow');
+  const rateLabel = document.getElementById('rateLabel');
+  const rateBtnsWrap = document.getElementById('rateBtns');
+  const refTableTitle = document.getElementById('refTableTitle');
+  const refHrsHead = document.getElementById('refHrsHead');
+  const optionBtns = Array.from(document.querySelectorAll('.calc-option-btn'));
+
+  function formatRate(r) {
+    const n = Number(r);
+    const txt = Number.isInteger(n) ? String(n) : n.toFixed(2);
+    return '$' + txt + ' / hr';
+  }
+
+  function renderRateButtons() {
+    rateBtnsWrap.innerHTML = '';
+    optionRates[calcState.option].forEach(item => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill-btn' + (item.rate === calcState.rate ? ' selected' : '');
+      b.dataset.rate = String(item.rate);
+      b.textContent = item.label;
+      b.addEventListener('click', () => {
+        autoPauseForCalc();
+        calcState.rate = parseFloat(b.dataset.rate);
+        updateCalculator();
+      });
+      rateBtnsWrap.appendChild(b);
+    });
+  }
 
   function autoPauseForCalc() {
     if (isPlaying) {
@@ -2410,15 +2487,36 @@
 
   function updateCalculator() {
     const ot = Math.max(0, calcState.hrs - 40);
-    const weekly = ot * calcState.rate;
+    const basisHrs = calcState.option === 2 ? calcState.hrs : ot;
+    const weekly = basisHrs * calcState.rate;
     const annual = weekly * calcState.weeks;
     const tenYr = annual * FACTOR_10Y_7PCT;
     const principal = annual * 10;
     const growth = Math.max(0, tenYr - principal);
 
-    outHrs.innerHTML = calcState.hrs + ' hrs/wk <small style="font-size:12px; color:var(--slate-500); font-weight:700;">(' + ot + ' OT)</small>';
-    outRate.textContent = '$' + calcState.rate + ' / hr';
+    if (calcState.option === 2) {
+      outHrs.innerHTML = calcState.hrs + ' hrs/wk <small style="font-size:12px; color:var(--slate-500); font-weight:700;">(all hours)</small>';
+    } else {
+      outHrs.innerHTML = calcState.hrs + ' hrs/wk <small style="font-size:12px; color:var(--slate-500); font-weight:700;">(' + ot + ' OT)</small>';
+    }
+    outRate.textContent = formatRate(calcState.rate);
     outWeeks.textContent = calcState.weeks + ' wks/yr';
+
+    if (calcEyebrow) {
+      calcEyebrow.innerHTML = calcState.option === 2
+        ? 'Interactive Tool &middot; Option 2 All-Hours Reallocation'
+        : 'Interactive Tool &middot; Option 1 Overtime Spillover';
+    }
+    if (rateLabel) {
+      rateLabel.textContent = calcState.option === 2
+        ? 'All-Hours Rate (on every hour worked)'
+        : 'Overtime Spillover Rate (on hrs > 40)';
+    }
+    optionBtns.forEach(b => {
+      const on = parseInt(b.dataset.option, 10) === calcState.option;
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
 
     resWeekly.textContent = formatMoney(weekly);
     resAnnual.textContent = formatMoney(annual);
@@ -2438,17 +2536,25 @@
 
     // Update active presets
     hrsPresetBtns.forEach(b => b.classList.toggle('selected', parseInt(b.dataset.hrs, 10) === calcState.hrs));
-    rateBtns.forEach(b => b.classList.toggle('selected', parseInt(b.dataset.rate, 10) === calcState.rate));
+    Array.from(rateBtnsWrap.querySelectorAll('.pill-btn')).forEach(b => b.classList.toggle('selected', parseFloat(b.dataset.rate) === calcState.rate));
     weeksBtns.forEach(b => b.classList.toggle('selected', parseInt(b.dataset.weeks, 10) === calcState.weeks));
 
-    // Update verified $5/hr reference table for 50 or 52 weeks
-    tblWeeksLbl.textContent = calcState.weeks;
+    // Reference table: verified $5/hr overtime (Option 1) or verified $2.50/hr all hours (Option 2)
+    const refRate = calcState.option === 2 ? 2.5 : 5;
+    if (refHrsHead) refHrsHead.textContent = calcState.option === 2 ? 'All Hrs' : 'OT Hrs';
+    if (refTableTitle) {
+      refTableTitle.innerHTML = calcState.option === 2
+        ? 'Verified $2.50/hr All-Hours Reference (<span id="tblWeeksLbl">' + calcState.weeks + '</span> wks/yr)'
+        : 'Verified $5/hr Overtime Spillover Reference (<span id="tblWeeksLbl">' + calcState.weeks + '</span> wks/yr)';
+    }
     refTableRows.forEach(row => {
       const rHrs = parseInt(row.dataset.rowHrs, 10);
       const rOt = Math.max(0, rHrs - 40);
-      const rWk = rOt * 5;
+      const shownHrs = calcState.option === 2 ? rHrs : rOt;
+      const rWk = shownHrs * refRate;
       const rAnn = rWk * calcState.weeks;
       const r10 = rAnn * FACTOR_10Y_7PCT;
+      row.children[1].textContent = String(shownHrs);
       row.children[2].textContent = formatMoney(rWk);
       row.children[3].textContent = formatMoney(rAnn);
       row.children[4].textContent = formatMoney(r10);
@@ -2471,10 +2577,16 @@
     });
   });
 
-  rateBtns.forEach(btn => {
+  renderRateButtons();
+
+  optionBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       autoPauseForCalc();
-      calcState.rate = parseInt(btn.dataset.rate, 10);
+      const next = parseInt(btn.dataset.option, 10);
+      if (next === calcState.option) return;
+      calcState.option = next;
+      calcState.rate = optionDefaultRate[next];
+      renderRateButtons();
       updateCalculator();
     });
   });
