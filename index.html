@@ -1316,6 +1316,126 @@
     text-decoration: none;
     white-space: nowrap;
   }
+
+  /* Slide 8: Annuity vs. Local Pension */
+  .slide.compare-slide { padding: 22px 36px 20px; background: radial-gradient(circle at 85% 0%, #173B50 0%, #0D2230 48%, #081620 100%); }
+  .compare-slide > :not(.hero-bg-grid) { position: relative; z-index: 1; }
+  .compare-slide .slide-header { margin-bottom: 12px; align-items: flex-end; }
+  .compare-slide .eyebrow { margin-bottom: 4px; }
+  .compare-slide .slide-sub { font-size: 15px; max-width: none; color: rgba(255,255,255,0.88); }
+  .compare-slide .body-fill { gap: 12px; }
+  .cmp-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; flex: 1 1 auto; min-height: 0; }
+  .cmp-card { display: flex; flex-direction: column; padding: 13px 18px; border-radius: var(--radius-lg); min-width: 0; box-shadow: 0 8px 22px rgba(0,0,0,0.18); }
+  .cmp-annuity { background: linear-gradient(145deg, rgba(6,78,59,0.55), rgba(8,35,39,0.92)); border: 1.5px solid rgba(52,211,153,0.75); border-top: 4px solid #34D399; }
+  .cmp-pension { background: linear-gradient(145deg, rgba(120,72,15,0.32), rgba(13,34,48,0.94)); border: 1.5px solid rgba(251,191,36,0.48); border-top: 4px solid var(--amber-400); }
+  .cmp-card h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 20px; line-height: 1.2; font-weight: 800; padding-bottom: 9px; margin-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,0.13); }
+  .cmp-annuity h3 { color: #6EE7B7; }
+  .cmp-pension h3 { color: var(--amber-400); }
+  .cmp-tag { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 10px; }
+  .cmp-annuity .cmp-tag { background: #34D399; color: #052e25; }
+  .cmp-pension .cmp-tag { background: rgba(251,191,36,0.15); color: #FDE68A; border: 1px solid rgba(251,191,36,0.4); }
+  .cmp-list { list-style: none; display: flex; flex-direction: column; justify-content: space-around; gap: 6px; flex: 1; }
+  .cmp-list li { position: relative; padding-left: 22px; color: #F1F5F9; font-size: 14.5px; line-height: 1.35; }
+  .cmp-list li::before { position: absolute; left: 0; top: 0; font-weight: 900; }
+  .cmp-annuity .cmp-list li::before { content: "\2713"; color: #34D399; }
+  .cmp-pension .cmp-list li::before { content: "\2022"; color: var(--amber-400); left: 3px; }
+  .cmp-list strong { color: #fff; font-weight: 800; }
+  .cmp-annuity .cmp-list strong { color: #A7F3D0; }
+  .cmp-pension .cmp-list strong { color: #FDE68A; }
+  .cmp-risk { margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.35; color: #fff; flex-shrink: 0; }
+  .cmp-annuity .cmp-risk { background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.65); }
+  .cmp-pension .cmp-risk { background: rgba(245,158,11,0.14); border: 1px solid rgba(251,191,36,0.6); }
+  .cmp-risk strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+  .cmp-annuity .cmp-risk strong { color: #6EE7B7; }
+  .cmp-pension .cmp-risk strong { color: var(--amber-400); }
+  .cmp-banner { flex-shrink: 0; padding: 10px 18px; border-radius: var(--radius-md); background: linear-gradient(135deg, #FCD34D, #F59E0B); color: #0D2230; }
+  .cmp-banner h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 900; margin-bottom: 2px; }
+  .cmp-banner p { font-size: 14px; line-height: 1.35; font-weight: 700; }
+  .cmp-banner .cmp-note { margin-top: 3px; font-size: 11.5px; line-height: 1.3; font-weight: 600; color: #30230A; }
+  .source-added { margin-top: 6px; color: rgba(255,255,255,0.82); }
+  .source-added a { color: #FDE68A; }
+
+  @media (min-width: 961px) and (max-height: 740px) {
+    .slide.compare-slide { padding: 14px 28px; }
+    .compare-slide .slide-header { margin-bottom: 8px; }
+    .compare-slide .eyebrow { display: none; }
+    .compare-slide .body-fill { gap: 8px; }
+    .cmp-card { padding: 10px 14px; }
+    .cmp-card h3 { font-size: 18px; padding-bottom: 5px; margin-bottom: 6px; }
+    .cmp-list { gap: 4px; }
+    .cmp-list li, .cmp-risk { font-size: 12.5px; line-height: 1.25; }
+    .cmp-risk { margin-top: 6px; padding: 6px 10px; }
+    .cmp-risk strong { display: inline; font-size: 13px; }
+    .cmp-banner { padding: 7px 14px; }
+    .cmp-banner p { font-size: 12.5px; }
+  }
+
+  @media (max-width: 960px) {
+    .slide.compare-slide { padding: 20px 14px 24px; }
+    .compare-slide .slide-header { margin-bottom: 14px; }
+    .compare-slide .slide-header > * { flex: 1 1 auto; min-width: 0; width: 100%; }
+    .cmp-grid, .compare-slide .body-fill { flex-shrink: 0; }
+    .compare-slide .eyebrow { font-size: 10px; letter-spacing: 0.06em; line-height: 1.4; }
+    .compare-slide .body-fill { display: flex; flex: 0 0 auto; justify-content: flex-start; min-height: auto; gap: 14px; }
+    .cmp-grid { grid-template-columns: 1fr; gap: 14px; min-height: auto; }
+    .cmp-card { padding: 16px 15px; border-radius: 14px; }
+    .cmp-card h3 { font-size: 21px; padding-bottom: 11px; margin-bottom: 12px; }
+    .cmp-list { gap: 12px; }
+    .cmp-list li, .cmp-risk { font-size: 15px; line-height: 1.45; padding-left: 0; }
+    .cmp-list li { padding-left: 22px; }
+    .cmp-risk { padding: 12px; margin-top: 15px; }
+    .cmp-risk strong { font-size: 16.5px; line-height: 1.3; }
+    .cmp-list li::before { top: 1px; }
+    .cmp-banner { padding: 14px 15px; }
+    .cmp-banner h3 { font-size: 13px; line-height: 1.35; margin-bottom: 7px; }
+    .cmp-banner p { font-size: 15px; line-height: 1.45; }
+    .cmp-banner .cmp-note { font-size: 13px; line-height: 1.4; margin-top: 8px; }
+    .closing-wrap { height: auto; min-height: 100%; }
+    .closing-wrap > * { flex-shrink: 0; }
+    .source-footer { font-size: 12px; }
+    .cta-box { padding: 16px; }
+    .cta-box > div:last-child { flex-wrap: wrap; flex-shrink: 1 !important; width: 100%; }
+    .hero-bg-grid { pointer-events: none; }
+  }
+
+  @media (min-width: 961px) {
+    .cmp-annuity .cmp-risk, .cmp-pension .cmp-risk { font-size: 14px; height: 88px; }
+  }
+  @media (min-width: 961px) and (max-height: 740px) {
+    .cmp-annuity .cmp-risk, .cmp-pension .cmp-risk { height: 64px; }
+  }
+  @media (min-width: 961px) and (max-height: 740px) {
+    .cmp-list li, .cmp-annuity .cmp-risk, .cmp-pension .cmp-risk { font-size: 13px; line-height: 1.25; }
+  }
+
+  /* Phone layout: let each slide scroll as one natural column */
+  @media (max-width: 960px) {
+    .slide > :not(.hero-bg-grid) { flex-shrink: 0; }
+    .slide .body-fill { flex: 0 0 auto; min-height: auto; justify-content: flex-start; }
+    .slide .body-fill > * { flex-shrink: 0; min-width: 0; }
+    .slide-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .slide-header > div { width: 100%; min-width: 0; }
+    .badge-pill { white-space: normal; max-width: 100%; line-height: 1.3; }
+    .hero-wrap { height: auto; min-height: 100%; }
+    .bucket-layout, .bucket-layout > *, .bucket-layout svg { min-width: 0; max-width: 100%; }
+    .no-hra-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+  @media (max-width: 600px) {
+    .player-bar { padding: 0 8px; gap: 3px; }
+    .player-left, .player-right { gap: 4px; }
+    .player-center { display: none; }
+    .player-bar .ctrl-btn { min-width: 34px; width: 34px; height: 38px; padding: 0; flex-shrink: 0; }
+    .player-bar .ctrl-btn .btn-lbl,
+    .player-bar .ctrl-btn.play-btn .btn-lbl { display: none; }
+    .slide-counter { padding: 0 2px; font-size: 11.5px; }
+  }
+
+  @media (max-width: 600px) {
+    .numbers-layout > .card > div:first-child,
+    .slide div:has(> #outPrincipal) { flex-wrap: wrap; gap: 4px 12px; }
+  }
+
+  @media (max-width: 600px) { .mobile-wrap-row { flex-wrap: wrap; gap: 4px 12px; } }
 </style>
 </head>
 <body>
@@ -1348,7 +1468,7 @@
             <div class="hero-meta anim" style="--d:420ms">
               <span>Plan: Local 166 H&amp;W Plan (EIN 35-2030543, Plan 501)</span>
               <span>&bull;</span>
-              <span>9 Slides &middot; ~90 sec autoplay or click at your own pace</span>
+              <span>10 Slides &middot; ~118 sec autoplay or click at your own pace</span>
             </div>
           </div>
 
@@ -1883,7 +2003,7 @@
 
               <!-- Visual Principal vs Growth Bar -->
               <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--slate-200);">
-                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--slate-600); margin-bottom:5px;">
+                <div class="mobile-wrap-row" style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--slate-600); margin-bottom:5px;">
                   <span>10-Year Deposits: <strong class="num" id="outPrincipal" style="color:var(--navy-900);">$50,000</strong></span>
                   <span>Illustrative 7% Growth: <strong class="num" id="outGrowth" style="color:var(--amber-600);">+$19,082</strong></span>
                 </div>
@@ -1943,8 +2063,54 @@
         </div>
       </section>
 
-      <!-- SLIDE 8: 3–6 MONTH PATH -->
-      <section class="slide" data-slide="7" data-duration="11" data-title="3–6 Month Path"
+      <!-- SLIDE 8: ANNUITY VS. LOCAL PENSION -->
+      <section class="slide dark compare-slide" data-slide="7" data-duration="16" data-title="Annuity vs. Pension"
+        data-narration="Where should future health surplus go? Both choices build retirement, but the Annuity puts the money in your own name. Your vested balance belongs to you, it can grow in the market, and what is left goes to your family. Even if the trade shrinks, your vested Annuity stays yours, though its value rises and falls with the market. The Local Pension is a shared pool that pays a monthly check for life. It is very well funded today, with limited backup insurance if a union pension ever ran out of money. Starting January 1, 2027, eligible members can move Annuity money into the Local Pension at retirement, but not the other way around. Choosing the Annuity keeps both doors open.">
+        <div class="hero-bg-grid"></div>
+        <div class="slide-header anim" style="--d:40ms">
+          <div>
+            <div class="eyebrow">Member Guide &middot; Future Health Surplus</div>
+            <h2 class="slide-title">Where Should Future Surplus Go?</h2>
+            <p class="slide-sub">Both build retirement—but the Annuity puts the money in YOUR name, while the Local Pension puts it in a shared pool.</p>
+          </div>
+        </div>
+
+        <div class="body-fill">
+          <div class="cmp-grid">
+            <div class="cmp-card cmp-annuity anim" style="--d:140ms">
+              <h3>Put It in the Annuity <span class="cmp-tag">Best for You &amp; Your Family</span></h3>
+              <ul class="cmp-list">
+                <li><strong>You own 100% of it:</strong> Your name is on the account. Once vested, your whole balance is yours.</li>
+                <li><strong>Your money actually compounds:</strong> Dollars earned in your 20s, 30s, and 40s have decades to grow in the market.</li>
+                <li><strong>100% goes to your family:</strong> Married or single, all remaining vested money goes to your spouse or chosen beneficiary.</li>
+                <li><strong>Real flexibility:</strong> Withdraw under plan rules to retire early, pay off a house, or bridge to Social Security.</li>
+                <li><strong>Already have 2 pensions + Social Security:</strong> Adds savings you own to your monthly checks.</li>
+              </ul>
+              <div class="cmp-risk"><strong>Protected if the trade ever crashes:</strong> Even if construction or the union shrinks decades from now, your vested Annuity stays in your own name. A shrinking pension trust won't reduce it. Its value can still rise or fall with the market.</div>
+            </div>
+
+            <div class="cmp-card cmp-pension anim" style="--d:240ms">
+              <h3>Local Pension (1.28%) <span class="cmp-tag">Real Downsides to Know</span></h3>
+              <ul class="cmp-list">
+                <li><strong>Already 113.5% funded (Green Zone):</strong> Contributions beat benefit payouts by $2.34M in plan year 2024–2025—it doesn't need rescuing.</li>
+                <li><strong>No personal cash pot for your kids:</strong> The pension pays monthly checks. Some death benefits exist, but there's no personal account balance to leave behind.</li>
+                <li><strong>Flat 1.28% doesn't compound for you:</strong> A dollar added at age 30 earns the same 1.28% as at age 60. The older 1995–2006 rate was 2.3%–2.4%.</li>
+                <li><strong>Mostly monthly checks:</strong> Full retirement is age 62. If you qualify, you can start at 55, usually with a smaller check. Generally, there is no lump sum.</li>
+              </ul>
+              <div class="cmp-risk"><strong>Minimally insured if the trade ever collapses:</strong> If a major industry downturn ever drains a union pension, federal PBGC backup insurance caps out at just <b>$35.75/month per year of service</b> (about $1,073/month after 30 years—never adjusted for inflation).</div>
+            </div>
+          </div>
+
+          <div class="cmp-banner anim" style="--d:340ms">
+            <h3>The Best-of-Both-Worlds Rule — Starting Jan 1, 2027</h3>
+            <p>Starting January 1, 2027, eligible members who want a bigger Local Pension check can roll $5,000+ from their Annuity INTO the Local Pension at retirement—but you can NEVER move Local Pension money OUT into your Annuity. Choosing the Annuity keeps both doors open.</p>
+            <p class="cmp-note">Plan rules: retire from both plans on the same day, and complete the rollover within 3 days before pension payments begin. Other conditions apply.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: 3–6 MONTH PATH -->
+      <section class="slide" data-slide="8" data-duration="11" data-title="3–6 Month Path"
         data-narration="If the membership and trustees decide to pursue it, a typical path of about three to six months moves from an independent actuarial stress test and legal review to a cost-neutral written side agreement, payroll coding with BeneSys, and the first spillover retirement deposit. Option 2, the all-hours change, can move in about two to three months at the next allocation vote. Option 1, the overtime split, typically takes about four to six months.">
         <div class="slide-header anim" style="--d:40ms">
           <div>
@@ -1996,14 +2162,14 @@
         </div>
       </section>
 
-      <!-- SLIDE 9: BOTTOM LINE & NEXT STEP -->
-      <section class="slide dark" data-slide="8" data-duration="12" data-title="Next Step"
-        data-narration="Here is the bottom line. Local 166's health fund holds forty point eight-eight million dollars—nearly two full years of reserves—and ranks third in the nation in surplus per member. Let's ask Local 166 and the Trustees to study putting future surplus to work for members' retirement.">
+      <!-- SLIDE 10: BOTTOM LINE & NEXT STEP -->
+      <section class="slide dark" data-slide="9" data-duration="12" data-title="Next Step"
+        data-narration="Here is the bottom line. Local 166's health fund holds forty point eight-eight million dollars—nearly two full years of reserves—and ranks third in the nation in surplus per member. Let's ask Local 166 and the Trustees to study putting future surplus into members' own Annuity accounts, while protecting our healthcare and hour banks.">
         <div class="hero-bg-grid"></div>
         <div class="closing-wrap" style="position:relative; z-index:1;">
           <div>
             <div class="eyebrow anim" style="--d:40ms">The Bottom Line &amp; Next Step</div>
-            <h2 class="slide-title anim" style="--d:120ms; font-size:clamp(24px,3vw,36px);">Protect Our Healthcare. Put Future Surplus to Work.</h2>
+            <h2 class="slide-title anim" style="--d:120ms; font-size:clamp(24px,3vw,36px);">Protect Our Healthcare. Put Future Surplus in Your Annuity.</h2>
 
             <div class="killer-quote anim" style="--d:220ms">
               &ldquo;Our Local 166 Health Fund has <strong>$40.88 million</strong> in reserves&mdash;<strong>23.6 months</strong> of operating coverage&mdash;and ranked <strong>#3 out of 166 U.S. UA health funds</strong> in annual surplus per member, at nearly <strong>4&times; the national median</strong>.&rdquo;
@@ -2013,7 +2179,7 @@
               <div>
                 <div style="font-size:12px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber-400); margin-bottom:4px;">Constructive Next Step</div>
                 <div style="font-size:16.5px; font-weight:700; color:var(--white); line-height:1.4;">
-                  Ask Local 166 and the Trustees to study it&mdash;protect our healthcare, protect hour banks, and put future surplus to work for members&rsquo; retirement.
+                  Ask Local 166 and the Trustees to study it&mdash;protect our healthcare, protect hour banks, and put future surplus into <strong style="color:var(--amber-400);">members&rsquo; own Annuity accounts</strong>.
                 </div>
               </div>
               <div style="display:flex; gap:10px; flex-shrink:0;">
@@ -2032,6 +2198,7 @@
 
           <div class="source-footer anim" style="--d:440ms">
             <strong>Verified Public Sources:</strong> U.S. Department of Labor EFAST2 Form 5500 &amp; Schedule H filings for <em>Plumbers and Steamfitters Local 166 Health and Welfare Plan</em> (Fort Wayne, IN; EIN <code>35-2030543</code>, Plan <code>501</code>; Plan Administrator: BeneSys, Troy, MI) for Plan Years 2023, 2024, and 2025; 2024 National DOL Form 5500 Benchmark across 166 U.S. UA Multiemployer Health Funds (259,132 participants, $7.10B reserves); Plan SPD (June 1, 2019); DOL Wage Determination <code>IN20260002</code> ($24.41/hr combined fringes effective June 1, 2026); Local Pension Notice ($4.60/hr, April 2026). Illustrative $13.00/hr H&amp;W rate and 7% compounding examples are for member discussion only and are not financial or legal advice.
+            <div class="source-added"><strong>Pension comparison sources:</strong> Local 166 Pension Plan (EIN <code>51-6132690</code>, Plan <code>001</code>): <strong>April 2026 Notice</strong> (1.28% formula); <strong>September 2025 Annual Funding Notice</strong> (113.5% funded as of June 1, 2024) and 2024 DOL Form 5500 (contributions vs. benefit payments); Pension Plan SPD (retirement and death benefits); <strong>July 2026 Summary of Material Modification</strong> (Jan 1, 2027 Annuity-to-Pension rollover rule); <a href="https://www.pbgc.gov/workers-retirees/learn/guaranteed-benefits/multiemployer-plans" target="_blank" rel="noopener">PBGC multiemployer guarantee cap</a> ($35.75/mo per year of service).</div>
           </div>
         </div>
       </section>
@@ -2059,7 +2226,7 @@
       <button class="ctrl-btn" id="nextBtn" type="button" title="Next Slide (Right Arrow)">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
-      <span class="slide-counter num" id="slideCounter">Slide 1 / 9</span>
+      <span class="slide-counter num" id="slideCounter">Slide 1 / 10</span>
     </div>
 
     <div class="player-center">
@@ -2393,6 +2560,8 @@
       restartBtn.click();
     } else if (e.key >= '1' && e.key <= '9') {
       goTo(parseInt(e.key, 10) - 1);
+    } else if (e.key === '0' && totalSlides >= 10) {
+      goTo(9);
     }
   });
 
