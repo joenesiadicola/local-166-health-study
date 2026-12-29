@@ -1887,7 +1887,7 @@
 
       <!-- SLIDE 6: TWO PRACTICAL RETIREMENT OPTIONS -->
       <section class="slide" data-slide="5" data-duration="11" data-title="Two Options"
-        data-narration="There are two practical retirement paths with zero medical-receipt hoops. Option one splits future overtime hours over forty into each member's annuity account. Option two shifts two to three dollars per hour across all hours at the next package allocation vote.">
+        data-narration="There are two practical retirement paths with zero medical-receipt hoops. Option one is the Individual Cap. Each member first pays his full health share, up to two thousand eighty hours a year. After that, the whole health rate on every extra hour goes straight into his own annuity account. Option two shifts two to three dollars per hour across all hours at the next package allocation vote.">
         <div class="slide-header anim" style="--d:40ms">
           <div>
             <div class="eyebrow">Real Retirement Dollars &middot; Not Medical-Receipt Hoops</div>
@@ -1902,17 +1902,17 @@
             <!-- Option 1 -->
             <div class="opt-card opt-1 anim" style="--d:160ms">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="badge-pill badge-amber">Option 1 &middot; Overtime Split</span>
-                <span style="font-size:12px; font-weight:700; color:var(--slate-500);">Hours &gt; 40 / wk</span>
+                <span class="badge-pill badge-amber">Option 1 &middot; Individual Cap</span>
+                <span style="font-size:12px; font-weight:700; color:var(--slate-500);">Hypothetical</span>
               </div>
-              <h3 style="font-size:19px; font-weight:800; color:var(--navy-900); line-height:1.2;">Future Overtime Spillover to Annuity</h3>
+              <h3 style="font-size:19px; font-weight:800; color:var(--navy-900); line-height:1.2;">Individual Cap &amp; Full-Flow to Annuity</h3>
               <p style="font-size:13px; color:var(--slate-600); line-height:1.45;">
-                Keep the first <strong>40 hours/week 100% in Health</strong>. Route <strong>$3/hr or $5/hr</strong> on hours worked over 40 into each member&rsquo;s own retirement account (Annuity).
+                Each member first pays his full health share, up to <strong>2,080 hours a year</strong> (a full straight-time year, counted as <strong>520 hours a quarter</strong>). After that cap, the <strong>whole health rate on every extra hour</strong>&mdash;about <strong>$13/hr (estimate)</strong>&mdash;goes straight into <strong>that member&rsquo;s own Annuity</strong>.
               </p>
               <ul class="opt-bullets">
-                <li><strong>Direct tie to surplus:</strong> Heavy OT hours driving the surplus build retirement directly for the member working them</li>
-                <li><strong>40-hr base untouched:</strong> Every regular 40-hr week still funds the health trust at 100%</li>
-                <li><strong>Trade-off to study:</strong> Requires BeneSys &amp; payroll overtime-tier coding + actuarial check on OT reliance</li>
+                <li><strong>More than fair:</strong> 2025 health costs were about $23,125 per working member. At $13/hr that is about 1,780 hours, or about 1,920 with room for rising costs. 2,080 covers his share plus extra.</li>
+                <li><strong>Simple for contractors:</strong> They keep paying one flat rate on every hour. BeneSys sorts the extra before it is deposited into the health fund.</li>
+                <li><strong>Safety switch:</strong> If reserves drop below the 20-month floor (~$34.69M), the overflow pauses and all money stays in health until the fund recovers.</li>
               </ul>
             </div>
 
@@ -1943,17 +1943,17 @@
 
       <!-- SLIDE 7: INTERACTIVE CALCULATOR -->
       <section class="slide" data-slide="6" data-duration="14" data-title="Calculator"
-        data-narration="Try the interactive calculator. At five dollars per overtime hour, a sixty-hour week adds five thousand dollars a year—nearly seventy thousand dollars over ten years at an illustrative seven percent return. Drag the slider to test your own schedule.">
+        data-narration="Try the interactive calculator. With the Individual Cap at two thousand eighty hours, a member working three thousand hours a year would send about eleven thousand nine hundred sixty dollars to his own Annuity that year, about one hundred sixty-five thousand dollars over ten years at an illustrative seven percent return. Drag the slider to test your own hours.">
         <div class="slide-header anim" style="--d:40ms; margin-bottom:12px;">
           <div>
-            <div class="eyebrow" id="calcEyebrow">Interactive Tool &middot; Option 1 Overtime Spillover</div>
+            <div class="eyebrow" id="calcEyebrow">Interactive Tool &middot; Option 1 Individual Cap</div>
             <h2 class="slide-title">What Could This Mean for Your Retirement?</h2>
           </div>
           <span class="badge-pill badge-amber" id="calcPauseHint">Drag slider to explore (auto-pauses)</span>
         </div>
 
         <div class="calc-option-toggle anim" style="--d:90ms;" role="tablist" aria-label="Calculator option">
-          <button type="button" class="calc-option-btn selected" id="optBtn1" data-option="1" role="tab" aria-selected="true">Option 1: Overtime (&gt; 40 hrs/wk)</button>
+          <button type="button" class="calc-option-btn selected" id="optBtn1" data-option="1" role="tab" aria-selected="true">Option 1: Individual Cap (2,080 hrs/yr)</button>
           <button type="button" class="calc-option-btn" id="optBtn2" data-option="2" role="tab" aria-selected="false">Option 2: All Hours ($2&ndash;$3/hr)</button>
         </div>
 
@@ -1962,41 +1962,81 @@
             <!-- Left Controls -->
             <div class="card anim" style="--d:140ms; display:flex; flex-direction:column; justify-content:space-between;">
               <div>
-                <div class="control-group">
-                  <div class="control-label">
-                    <span>Weekly Hours Worked</span>
-                    <span class="control-val num" id="outHrs">60 hrs/wk <small style="font-size:12px; color:var(--slate-500); font-weight:700;">(20 OT)</small></span>
+                <!-- Option 1: Individual Cap controls -->
+                <div id="capControls">
+                  <div class="control-group">
+                    <div class="control-label">
+                      <span>Hours Worked in a Year</span>
+                      <span class="control-val num" id="outAnnualHrs">3,000 hrs/yr</span>
+                    </div>
+                    <input type="range" min="1500" max="4000" step="10" value="3000" id="sliderAnnualHrs" class="calc-slider" aria-label="Hours Worked in a Year">
+                    <div class="pill-row" id="annualPresets">
+                      <button type="button" class="pill-btn" data-annual="2080">2,080 cap</button>
+                      <button type="button" class="pill-btn" data-annual="2500">2,500</button>
+                      <button type="button" class="pill-btn selected" data-annual="3000">3,000</button>
+                      <button type="button" class="pill-btn" data-annual="3500">3,500</button>
+                      <button type="button" class="pill-btn" data-annual="4000">4,000</button>
+                    </div>
                   </div>
-                  <input type="range" min="40" max="84" step="1" value="60" id="sliderHrs" class="calc-slider" aria-label="Weekly Hours Worked">
-                  <div class="pill-row" id="hrsPresets">
-                    <button type="button" class="pill-btn" data-hrs="40">40 hrs</button>
-                    <button type="button" class="pill-btn" data-hrs="50">50 hrs</button>
-                    <button type="button" class="pill-btn selected" data-hrs="60">60 hrs</button>
-                    <button type="button" class="pill-btn" data-hrs="70">70 hrs</button>
-                    <button type="button" class="pill-btn" data-hrs="84">84 hrs</button>
+
+                  <div class="control-group">
+                    <div class="control-label">
+                      <label for="capInput">Individual Cap (hours per year)</label>
+                      <span class="control-val num" id="outCap">2,080 hrs</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                      <input type="number" id="capInput" min="1000" max="4000" step="10" value="2080" inputmode="numeric" aria-label="Individual Cap in hours per year" style="width:110px; padding:7px 10px; border:1.5px solid var(--slate-300); border-radius:10px; font-size:15px; font-weight:800; color:var(--navy-900);">
+                      <div class="pill-row" id="capPresets" style="margin-top:0;">
+                        <button type="button" class="pill-btn selected" data-cap="2080">2,080</button>
+                        <button type="button" class="pill-btn" data-cap="2300">2,300</button>
+                        <button type="button" class="pill-btn" data-cap="2500">2,500</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="control-group" style="margin-bottom:0; font-size:12px; color:var(--slate-600); line-height:1.45;">
+                    Health rate used: <strong>$13/hr (estimate)</strong>. Every hour up to the cap stays 100% in Health. Every hour past the cap sends the full $13 to that member&rsquo;s own Annuity.
                   </div>
                 </div>
 
-                <div class="control-group">
-                  <div class="control-label">
-                    <span id="rateLabel">Overtime Spillover Rate (on hrs &gt; 40)</span>
-                    <span class="control-val num" id="outRate">$5 / hr</span>
+                <!-- Option 2: All-Hours controls -->
+                <div id="allHoursControls" hidden>
+                  <div class="control-group">
+                    <div class="control-label">
+                      <span>Weekly Hours Worked</span>
+                      <span class="control-val num" id="outHrs">60 hrs/wk <small style="font-size:12px; color:var(--slate-500); font-weight:700;">(all hours)</small></span>
+                    </div>
+                    <input type="range" min="40" max="84" step="1" value="60" id="sliderHrs" class="calc-slider" aria-label="Weekly Hours Worked">
+                    <div class="pill-row" id="hrsPresets">
+                      <button type="button" class="pill-btn" data-hrs="40">40 hrs</button>
+                      <button type="button" class="pill-btn" data-hrs="50">50 hrs</button>
+                      <button type="button" class="pill-btn selected" data-hrs="60">60 hrs</button>
+                      <button type="button" class="pill-btn" data-hrs="70">70 hrs</button>
+                      <button type="button" class="pill-btn" data-hrs="84">84 hrs</button>
+                    </div>
                   </div>
-                  <div class="pill-row" id="rateBtns" style="margin-top:2px;">
-                    <button type="button" class="pill-btn" data-rate="3">$3 / hr</button>
-                    <button type="button" class="pill-btn selected" data-rate="5">$5 / hr</button>
-                    <button type="button" class="pill-btn" data-rate="10">$10 / hr (Stretch)</button>
-                  </div>
-                </div>
 
-                <div class="control-group" style="margin-bottom:0;">
-                  <div class="control-label">
-                    <span>Working Weeks per Year</span>
-                    <span class="control-val num" id="outWeeks">50 wks/yr</span>
+                  <div class="control-group">
+                    <div class="control-label">
+                      <span id="rateLabel">All-Hours Rate (on every hour worked)</span>
+                      <span class="control-val num" id="outRate">$2.50 / hr</span>
+                    </div>
+                    <div class="pill-row" id="rateBtns" style="margin-top:2px;">
+                      <button type="button" class="pill-btn" data-rate="2">$2 / hr</button>
+                      <button type="button" class="pill-btn selected" data-rate="2.5">$2.50 / hr</button>
+                      <button type="button" class="pill-btn" data-rate="3">$3 / hr</button>
+                    </div>
                   </div>
-                  <div class="pill-row" id="weeksBtns" style="margin-top:2px;">
-                    <button type="button" class="pill-btn selected" data-weeks="50">50 weeks / yr</button>
-                    <button type="button" class="pill-btn" data-weeks="52">52 weeks / yr</button>
+
+                  <div class="control-group" style="margin-bottom:0;">
+                    <div class="control-label">
+                      <span>Working Weeks per Year</span>
+                      <span class="control-val num" id="outWeeks">50 wks/yr</span>
+                    </div>
+                    <div class="pill-row" id="weeksBtns" style="margin-top:2px;">
+                      <button type="button" class="pill-btn selected" data-weeks="50">50 weeks / yr</button>
+                      <button type="button" class="pill-btn" data-weeks="52">52 weeks / yr</button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2004,8 +2044,8 @@
               <!-- Visual Principal vs Growth Bar -->
               <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--slate-200);">
                 <div class="mobile-wrap-row" style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--slate-600); margin-bottom:5px;">
-                  <span>10-Year Deposits: <strong class="num" id="outPrincipal" style="color:var(--navy-900);">$50,000</strong></span>
-                  <span>Illustrative 7% Growth: <strong class="num" id="outGrowth" style="color:var(--amber-600);">+$19,082</strong></span>
+                  <span>10-Year Deposits: <strong class="num" id="outPrincipal" style="color:var(--navy-900);">$119,600</strong></span>
+                  <span>Illustrative 7% Growth: <strong class="num" id="outGrowth" style="color:var(--amber-600);">+$45,645</strong></span>
                 </div>
                 <div style="height:12px; border-radius:999px; background:var(--slate-100); overflow:hidden; display:flex;">
                   <div id="barPrincipal" style="width:72.4%; background:var(--navy-800); transition:width 0.3s ease;"></div>
@@ -2019,38 +2059,38 @@
               <div>
                 <div class="calc-results-grid">
                   <div class="res-box">
-                    <div class="res-lbl">Weekly Deposit</div>
-                    <div class="res-num num" id="resWeekly">$100</div>
+                    <div class="res-lbl" id="resLbl1">Hours Past the Cap</div>
+                    <div class="res-num num" id="resWeekly">920 hrs</div>
                   </div>
                   <div class="res-box">
-                    <div class="res-lbl">Annual Deposit</div>
-                    <div class="res-num num" id="resAnnual">$5,000</div>
+                    <div class="res-lbl" id="resLbl2">To Annuity / Year</div>
+                    <div class="res-num num" id="resAnnual">$11,960</div>
                   </div>
                   <div class="res-box hero-res">
                     <div class="res-lbl">10-Yr @ 7%*</div>
-                    <div class="res-num num" id="resTenYr">$69,082</div>
+                    <div class="res-num num" id="resTenYr">$165,245</div>
                   </div>
                 </div>
 
                 <div style="font-size:11.5px; font-weight:800; color:var(--navy-900); margin-bottom:6px;" id="refTableTitle">
-                  Verified $5/hr Overtime Spillover Reference (<span id="tblWeeksLbl">50</span> wks/yr)
+                  Individual Cap Reference: 2,080-hr cap, $13/hr health rate (estimate)
                 </div>
                 <table class="ref-table num" id="refTable">
                   <thead>
                     <tr>
-                      <th>Schedule</th>
-                      <th id="refHrsHead">OT Hrs</th>
-                      <th>Weekly</th>
-                      <th>Annual</th>
+                      <th id="refSchedHead">Hours / Year</th>
+                      <th id="refHrsHead">Past Cap</th>
+                      <th id="refWkHead">Avg per Hour</th>
+                      <th id="refAnnHead">To Annuity / Yr</th>
                       <th>10-Yr @ 7%*</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr data-row-hrs="40"><td>40 hrs/wk</td><td>0</td><td>$0</td><td>$0</td><td>$0</td></tr>
-                    <tr data-row-hrs="50"><td>50 hrs/wk</td><td>10</td><td>$50</td><td>$2,500</td><td>$34,541</td></tr>
-                    <tr data-row-hrs="60" class="active-row"><td>60 hrs/wk</td><td>20</td><td>$100</td><td>$5,000</td><td>$69,082</td></tr>
-                    <tr data-row-hrs="70"><td>70 hrs/wk</td><td>30</td><td>$150</td><td>$7,500</td><td>$103,623</td></tr>
-                    <tr data-row-hrs="84"><td>84 hrs/wk</td><td>44</td><td>$220</td><td>$11,000</td><td>$151,981</td></tr>
+                    <tr><td>2,080</td><td>0</td><td>$0.00</td><td>$0</td><td>$0</td></tr>
+                    <tr><td>2,500</td><td>420</td><td>$2.18</td><td>$5,460</td><td>$75,438</td></tr>
+                    <tr class="active-row"><td>3,000</td><td>920</td><td>$3.99</td><td>$11,960</td><td>$165,245</td></tr>
+                    <tr><td>3,500</td><td>1,420</td><td>$5.27</td><td>$18,460</td><td>$255,052</td></tr>
+                    <tr><td>4,000</td><td>1,920</td><td>$6.24</td><td>$24,960</td><td>$344,859</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -2111,12 +2151,12 @@
 
       <!-- SLIDE 9: 3–6 MONTH PATH -->
       <section class="slide" data-slide="8" data-duration="11" data-title="3–6 Month Path"
-        data-narration="If the membership and trustees decide to pursue it, a typical path of about three to six months moves from an independent actuarial stress test and legal review to a cost-neutral written side agreement, payroll coding with BeneSys, and the first spillover retirement deposit. Option 2, the all-hours change, can move in about two to three months at the next allocation vote. Option 1, the overtime split, typically takes about four to six months.">
+        data-narration="If the membership and trustees decide to pursue it, a typical path of about three to six months moves from an independent actuarial stress test and legal review to a cost-neutral written side agreement, BeneSys sorting rules, and the first retirement deposit. Option 2, the all-hours change, can move in about two to three months at the next allocation vote. Option 1, the Individual Cap, typically takes about four to six months.">
         <div class="slide-header anim" style="--d:40ms">
           <div>
             <div class="eyebrow">How the Trust Office Makes It Happen</div>
             <h2 class="slide-title">Typical 3–6 Month Path (Faster for Option 2)</h2>
-            <p class="slide-sub">Option 2 all-hours reallocation can move in about 2–3 months at the next allocation vote. Option 1 overtime split typically takes about 4–6 months. Every step follows joint union-and-contractor trustee governance, independent actuarial sign-off, and Department of Labor compliance.</p>
+            <p class="slide-sub">Option 2 all-hours reallocation can move in about 2–3 months at the next allocation vote. Option 1 Individual Cap typically takes about 4–6 months. Every step follows joint union-and-contractor trustee governance, independent actuarial sign-off, and Department of Labor compliance.</p>
           </div>
           <span class="badge-pill badge-navy">Trustee &amp; Member Governed</span>
         </div>
@@ -2143,8 +2183,8 @@
 
             <div class="step-card anim" style="--d:360ms">
               <div class="step-month">Step 4 &middot; Month 3–4 (Option 1 only; skipped for Option 2)</div>
-              <div class="step-title">Plan Amendments &amp; BeneSys Payroll Coding</div>
-              <div class="step-desc">Finalize H&amp;W and Annuity plan amendments; BeneSys and signatory contractors code remittance rules and run parallel payroll testing.</div>
+              <div class="step-title">Plan Amendments &amp; BeneSys Sorting Rules</div>
+              <div class="step-desc">Finalize H&amp;W and Annuity plan changes, plus contract and trust language. BeneSys sorts any overflow at the payment step, before money is deposited into the health fund, and runs a test first. Contractors keep paying one flat rate.</div>
             </div>
 
             <div class="step-card anim" style="--d:440ms">
@@ -2156,7 +2196,7 @@
             <div class="step-card final-step anim" style="--d:520ms">
               <div class="step-month">Step 6 &middot; Go Live (3–6 Months)</div>
               <div class="step-title">First Retirement Deposit Posted</div>
-              <div class="step-desc">First employer remittance splits cleanly into members&rsquo; retirement accounts; tracked on annual DOL Form 5500 &amp; Schedule H filings.</div>
+              <div class="step-desc">First employer payment is sorted so each member&rsquo;s overflow goes into his own retirement account; tracked on annual DOL Form 5500 &amp; Schedule H filings.</div>
             </div>
           </div>
         </div>
@@ -2590,6 +2630,7 @@
 
   // =========================================================
   // INTERACTIVE RETIREMENT CALCULATOR (Slide 7)
+  // Option 1: Individual Cap & Full-Flow. Option 2: All-Hours $2-$3/hr.
   // =========================================================
   const sliderHrs = document.getElementById('sliderHrs');
   const outHrs = document.getElementById('outHrs');
@@ -2598,41 +2639,49 @@
   const resWeekly = document.getElementById('resWeekly');
   const resAnnual = document.getElementById('resAnnual');
   const resTenYr = document.getElementById('resTenYr');
+  const resLbl1 = document.getElementById('resLbl1');
+  const resLbl2 = document.getElementById('resLbl2');
   const outPrincipal = document.getElementById('outPrincipal');
   const outGrowth = document.getElementById('outGrowth');
   const barPrincipal = document.getElementById('barPrincipal');
   const barGrowth = document.getElementById('barGrowth');
-  const tblWeeksLbl = document.getElementById('tblWeeksLbl');
-  const refTableRows = Array.from(document.querySelectorAll('#refTable tbody tr'));
+  const refTableBody = document.querySelector('#refTable tbody');
+  const refTableTitle = document.getElementById('refTableTitle');
+  const refSchedHead = document.getElementById('refSchedHead');
+  const refHrsHead = document.getElementById('refHrsHead');
+  const refWkHead = document.getElementById('refWkHead');
+  const refAnnHead = document.getElementById('refAnnHead');
   const hrsPresetBtns = Array.from(document.querySelectorAll('#hrsPresets .pill-btn'));
-  const rateBtns = Array.from(document.querySelectorAll('#rateBtns .pill-btn'));
   const weeksBtns = Array.from(document.querySelectorAll('#weeksBtns .pill-btn'));
+  const optionBtns = Array.from(document.querySelectorAll('.calc-option-btn'));
+  const calcEyebrow = document.getElementById('calcEyebrow');
+  const rateBtnsWrap = document.getElementById('rateBtns');
+  const capControls = document.getElementById('capControls');
+  const allHoursControls = document.getElementById('allHoursControls');
+  const sliderAnnualHrs = document.getElementById('sliderAnnualHrs');
+  const outAnnualHrs = document.getElementById('outAnnualHrs');
+  const capInput = document.getElementById('capInput');
+  const outCap = document.getElementById('outCap');
+  const annualPresetBtns = Array.from(document.querySelectorAll('#annualPresets .pill-btn'));
+  const capPresetBtns = Array.from(document.querySelectorAll('#capPresets .pill-btn'));
 
   // Ordinary annuity factor for 10 years at 7% annual compounding
   const FACTOR_10Y_7PCT = (Math.pow(1.07, 10) - 1) / 0.07;
+  const CAP_HW_RATE = 13; // illustrative H&W rate estimate, $/hr
 
-  let calcState = { hrs: 60, rate: 5, weeks: 50, option: 1 };
-  const optionRates = {
-    1: [{ rate: 3, label: '$3 / hr' }, { rate: 5, label: '$5 / hr' }, { rate: 10, label: '$10 / hr (Stretch)' }],
-    2: [{ rate: 2, label: '$2 / hr' }, { rate: 2.5, label: '$2.50 / hr' }, { rate: 3, label: '$3 / hr' }]
-  };
-  const optionDefaultRate = { 1: 5, 2: 2.5 };
-  const calcEyebrow = document.getElementById('calcEyebrow');
-  const rateLabel = document.getElementById('rateLabel');
-  const rateBtnsWrap = document.getElementById('rateBtns');
-  const refTableTitle = document.getElementById('refTableTitle');
-  const refHrsHead = document.getElementById('refHrsHead');
-  const optionBtns = Array.from(document.querySelectorAll('.calc-option-btn'));
+  let calcState = { hrs: 60, rate: 2.5, weeks: 50, option: 1, annualHrs: 3000, cap: 2080 };
+  const option2Rates = [{ rate: 2, label: '$2 / hr' }, { rate: 2.5, label: '$2.50 / hr' }, { rate: 3, label: '$3 / hr' }];
 
   function formatRate(r) {
     const n = Number(r);
     const txt = Number.isInteger(n) ? String(n) : n.toFixed(2);
     return '$' + txt + ' / hr';
   }
+  const fmtHrs = (n) => Number(n).toLocaleString('en-US');
 
   function renderRateButtons() {
     rateBtnsWrap.innerHTML = '';
-    optionRates[calcState.option].forEach(item => {
+    option2Rates.forEach(item => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pill-btn' + (item.rate === calcState.rate ? ' selected' : '');
@@ -2654,46 +2703,7 @@
     }
   }
 
-  function updateCalculator() {
-    const ot = Math.max(0, calcState.hrs - 40);
-    const basisHrs = calcState.option === 2 ? calcState.hrs : ot;
-    const weekly = basisHrs * calcState.rate;
-    const annual = weekly * calcState.weeks;
-    const tenYr = annual * FACTOR_10Y_7PCT;
-    const principal = annual * 10;
-    const growth = Math.max(0, tenYr - principal);
-
-    if (calcState.option === 2) {
-      outHrs.innerHTML = calcState.hrs + ' hrs/wk <small style="font-size:12px; color:var(--slate-500); font-weight:700;">(all hours)</small>';
-    } else {
-      outHrs.innerHTML = calcState.hrs + ' hrs/wk <small style="font-size:12px; color:var(--slate-500); font-weight:700;">(' + ot + ' OT)</small>';
-    }
-    outRate.textContent = formatRate(calcState.rate);
-    outWeeks.textContent = calcState.weeks + ' wks/yr';
-
-    if (calcEyebrow) {
-      calcEyebrow.innerHTML = calcState.option === 2
-        ? 'Interactive Tool &middot; Option 2 All-Hours Reallocation'
-        : 'Interactive Tool &middot; Option 1 Overtime Spillover';
-    }
-    if (rateLabel) {
-      rateLabel.textContent = calcState.option === 2
-        ? 'All-Hours Rate (on every hour worked)'
-        : 'Overtime Spillover Rate (on hrs > 40)';
-    }
-    optionBtns.forEach(b => {
-      const on = parseInt(b.dataset.option, 10) === calcState.option;
-      b.classList.toggle('selected', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-
-    resWeekly.textContent = formatMoney(weekly);
-    resAnnual.textContent = formatMoney(annual);
-    resTenYr.textContent = formatMoney(tenYr);
-
-    outPrincipal.textContent = formatMoney(principal);
-    outGrowth.textContent = '+' + formatMoney(growth);
-
+  function setBars(principal, tenYr) {
     if (tenYr > 0) {
       const pPct = (principal / tenYr) * 100;
       barPrincipal.style.width = pPct.toFixed(1) + '%';
@@ -2702,41 +2712,139 @@
       barPrincipal.style.width = '0%';
       barGrowth.style.width = '0%';
     }
-
-    // Update active presets
-    hrsPresetBtns.forEach(b => b.classList.toggle('selected', parseInt(b.dataset.hrs, 10) === calcState.hrs));
-    Array.from(rateBtnsWrap.querySelectorAll('.pill-btn')).forEach(b => b.classList.toggle('selected', parseFloat(b.dataset.rate) === calcState.rate));
-    weeksBtns.forEach(b => b.classList.toggle('selected', parseInt(b.dataset.weeks, 10) === calcState.weeks));
-
-    // Reference table: verified $5/hr overtime (Option 1) or verified $2.50/hr all hours (Option 2)
-    const refRate = calcState.option === 2 ? 2.5 : 5;
-    if (refHrsHead) refHrsHead.textContent = calcState.option === 2 ? 'All Hrs' : 'OT Hrs';
-    if (refTableTitle) {
-      refTableTitle.innerHTML = calcState.option === 2
-        ? 'Verified $2.50/hr All-Hours Reference (<span id="tblWeeksLbl">' + calcState.weeks + '</span> wks/yr)'
-        : 'Verified $5/hr Overtime Spillover Reference (<span id="tblWeeksLbl">' + calcState.weeks + '</span> wks/yr)';
-    }
-    refTableRows.forEach(row => {
-      const rHrs = parseInt(row.dataset.rowHrs, 10);
-      const rOt = Math.max(0, rHrs - 40);
-      const shownHrs = calcState.option === 2 ? rHrs : rOt;
-      const rWk = shownHrs * refRate;
-      const rAnn = rWk * calcState.weeks;
-      const r10 = rAnn * FACTOR_10Y_7PCT;
-      row.children[1].textContent = String(shownHrs);
-      row.children[2].textContent = formatMoney(rWk);
-      row.children[3].textContent = formatMoney(rAnn);
-      row.children[4].textContent = formatMoney(r10);
-      row.classList.toggle('active-row', rHrs === calcState.hrs);
-    });
   }
 
+  function makeRow(cells, active) {
+    const tr = document.createElement('tr');
+    if (active) tr.className = 'active-row';
+    cells.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+    return tr;
+  }
+
+  function updateCalculator() {
+    const isCap = calcState.option === 1;
+    capControls.hidden = !isCap;
+    allHoursControls.hidden = isCap;
+    optionBtns.forEach(b => {
+      const on = parseInt(b.dataset.option, 10) === calcState.option;
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (calcEyebrow) {
+      calcEyebrow.innerHTML = isCap
+        ? 'Interactive Tool &middot; Option 1 Individual Cap'
+        : 'Interactive Tool &middot; Option 2 All-Hours Reallocation';
+    }
+    refTableBody.innerHTML = '';
+
+    let annual, principal;
+    if (isCap) {
+      const hrs = calcState.annualHrs;
+      const cap = calcState.cap;
+      const past = Math.max(0, hrs - cap);
+      annual = past * CAP_HW_RATE;
+      const tenYr = annual * FACTOR_10Y_7PCT;
+      principal = annual * 10;
+
+      outAnnualHrs.textContent = fmtHrs(hrs) + ' hrs/yr';
+      outCap.textContent = fmtHrs(cap) + ' hrs';
+      resLbl1.textContent = 'Hours Past the Cap';
+      resLbl2.textContent = 'To Annuity / Year';
+      resWeekly.textContent = fmtHrs(past) + ' hrs';
+      resAnnual.textContent = formatMoney(annual);
+      resTenYr.textContent = formatMoney(tenYr);
+
+      refTableTitle.textContent = 'Individual Cap Reference: ' + fmtHrs(cap) + '-hr cap, $13/hr health rate (estimate)';
+      refSchedHead.textContent = 'Hours / Year';
+      refHrsHead.textContent = 'Past Cap';
+      refWkHead.textContent = 'Avg per Hour';
+      refAnnHead.textContent = 'To Annuity / Yr';
+      [2080, 2500, 3000, 3500, 4000].forEach(h => {
+        const p = Math.max(0, h - cap);
+        const a = p * CAP_HW_RATE;
+        refTableBody.appendChild(makeRow([
+          fmtHrs(h),
+          fmtHrs(p),
+          '$' + (a / h).toFixed(2),
+          formatMoney(a),
+          formatMoney(a * FACTOR_10Y_7PCT)
+        ], h === hrs));
+      });
+      annualPresetBtns.forEach(b => b.classList.toggle('selected', parseInt(b.dataset.annual, 10) === hrs));
+      capPresetBtns.forEach(b => b.classList.toggle('selected', parseInt(b.dataset.cap, 10) === cap));
+    } else {
+      annual = calcState.hrs * calcState.rate * calcState.weeks;
+      const weekly = calcState.hrs * calcState.rate;
+      const tenYr = annual * FACTOR_10Y_7PCT;
+      principal = annual * 10;
+
+      outHrs.innerHTML = calcState.hrs + ' hrs/wk <small style="font-size:12px; color:var(--slate-500); font-weight:700;">(all hours)</small>';
+      outRate.textContent = formatRate(calcState.rate);
+      outWeeks.textContent = calcState.weeks + ' wks/yr';
+      resLbl1.textContent = 'Weekly Deposit';
+      resLbl2.textContent = 'Annual Deposit';
+      resWeekly.textContent = formatMoney(weekly);
+      resAnnual.textContent = formatMoney(annual);
+      resTenYr.textContent = formatMoney(tenYr);
+
+      refTableTitle.innerHTML = 'Verified $2.50/hr All-Hours Reference (<span id="tblWeeksLbl">' + calcState.weeks + '</span> wks/yr)';
+      refSchedHead.textContent = 'Schedule';
+      refHrsHead.textContent = 'All Hrs';
+      refWkHead.textContent = 'Weekly';
+      refAnnHead.textContent = 'Annual';
+      [40, 50, 60, 70, 84].forEach(h => {
+        const wk = h * 2.5;
+        const an = wk * calcState.weeks;
+        refTableBody.appendChild(makeRow([h + ' hrs/wk', String(h), formatMoney(wk), formatMoney(an), formatMoney(an * FACTOR_10Y_7PCT)], h === calcState.hrs));
+      });
+      hrsPresetBtns.forEach(b => b.classList.toggle('selected', parseInt(b.dataset.hrs, 10) === calcState.hrs));
+      Array.from(rateBtnsWrap.querySelectorAll('.pill-btn')).forEach(b => b.classList.toggle('selected', parseFloat(b.dataset.rate) === calcState.rate));
+      weeksBtns.forEach(b => b.classList.toggle('selected', parseInt(b.dataset.weeks, 10) === calcState.weeks));
+    }
+
+    const tenYrAll = annual * FACTOR_10Y_7PCT;
+    outPrincipal.textContent = formatMoney(principal);
+    outGrowth.textContent = '+' + formatMoney(Math.max(0, tenYrAll - principal));
+    setBars(principal, tenYrAll);
+  }
+
+  // Option 1 controls
+  sliderAnnualHrs.addEventListener('input', () => {
+    autoPauseForCalc();
+    calcState.annualHrs = parseInt(sliderAnnualHrs.value, 10);
+    updateCalculator();
+  });
+  annualPresetBtns.forEach(btn => btn.addEventListener('click', () => {
+    autoPauseForCalc();
+    calcState.annualHrs = parseInt(btn.dataset.annual, 10);
+    sliderAnnualHrs.value = calcState.annualHrs;
+    updateCalculator();
+  }));
+  function setCap(v, syncInput) {
+    let c = parseInt(v, 10);
+    if (!isFinite(c)) return;
+    c = Math.min(4000, Math.max(1000, c));
+    calcState.cap = c;
+    if (syncInput) capInput.value = c;
+    updateCalculator();
+  }
+  capInput.addEventListener('input', () => {
+    autoPauseForCalc();
+    if (capInput.value === '') return;
+    setCap(capInput.value, false);
+  });
+  capInput.addEventListener('change', () => { setCap(capInput.value === '' ? 2080 : capInput.value, true); });
+  capPresetBtns.forEach(btn => btn.addEventListener('click', () => {
+    autoPauseForCalc();
+    setCap(btn.dataset.cap, true);
+  }));
+
+  // Option 2 controls
   sliderHrs.addEventListener('input', () => {
     autoPauseForCalc();
     calcState.hrs = parseInt(sliderHrs.value, 10);
     updateCalculator();
   });
-
   hrsPresetBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       autoPauseForCalc();
@@ -2745,21 +2853,6 @@
       updateCalculator();
     });
   });
-
-  renderRateButtons();
-
-  optionBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      autoPauseForCalc();
-      const next = parseInt(btn.dataset.option, 10);
-      if (next === calcState.option) return;
-      calcState.option = next;
-      calcState.rate = optionDefaultRate[next];
-      renderRateButtons();
-      updateCalculator();
-    });
-  });
-
   weeksBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       autoPauseForCalc();
@@ -2767,6 +2860,19 @@
       updateCalculator();
     });
   });
+
+  optionBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      autoPauseForCalc();
+      const next = parseInt(btn.dataset.option, 10);
+      if (next === calcState.option) return;
+      calcState.option = next;
+      if (next === 2) calcState.rate = 2.5;
+      updateCalculator();
+    });
+  });
+
+  renderRateButtons();
 
   // Expose minimal debug/verification hook on window (harmless, offline)
   window.__deck = { goTo, play, pause, getState: () => ({ current, isPlaying, calcState }) };
